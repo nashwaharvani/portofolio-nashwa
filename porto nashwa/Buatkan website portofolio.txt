@@ -1,0 +1,48 @@
+Buatkan website portofolio interaktif bergaya **Editorial Zine / Retro Scrapbook Modern** menggunakan **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, dan **Lenis** (untuk smooth scroll) di dalam folder workspace saat ini.
+
+### 1. Setup & Dependensi
+- Inisialisasi proyek Next.js (TypeScript, Tailwind CSS, App Router) jika belum ada, lalu instal `framer-motion` dan `lenis`.
+- Konfigurasikan Google Fonts di `app/layout.tsx`:
+  - `Shrikhand` (display retro tebal untuk judul besar di Hero)
+  - `Caveat` (tulisan tangan untuk catatan dekoratif)
+  - `Playfair Display` (serif editorial italic & bold untuk subjudul)
+  - `Plus Jakarta Sans` (sans-serif bersih untuk teks isi)
+- Pasang komponen `SmoothScroll` menggunakan `lenis` agar seluruh halaman memiliki efek inertial smooth scroll yang halus.
+
+### 2. Palet Warna Wajib (Gunakan secara konsisten)
+- **Plum Ink (`#3A1F3F`)**: Latar gelap utama, border tegas, dan teks utama di atas latar terang.
+- **Burgundy (`#6B1F2F`)**: Tipografi raksasa Hero, judul editorial, progress bar skill, dan tombol utama.
+- **Soft Lavender (`#B9A6D0`)**: Kartu ID Badge, sidebar Contact & Skills, badge nomor starburst, dan aksen sekunder.
+- **Powder Pink (`#F0D3DA`)**: Latar Hero bertekstur kertas halus (paper grain), kartu Education & Experience, dan panel deskripsi proyek.
+
+### 3. Struktur & Fitur Tiap Bagian
+Buat komponen terpisah yang rapi di folder `components/`:
+
+1. **Navbar Floating & Hero Section (`HeroSection.tsx`)**:
+   - Navbar melayang berbentuk pil gelap (`#3A1F3F`) dengan tautan smooth scroll ke `#home`, `#about`, `#projects`, dan `#contact`.
+   - Latar `#F0D3DA` dengan tekstur titik-titik kertas halus (`paper-grain`).
+   - Catatan tulisan tangan (`Caveat`) di bagian atas kiri & kanan (contoh: *"Hi. Since you're new here, let me be ya tour guide"* dan *"This is"*).
+   - Tipografi nama raksasa 2 baris berwarna `#6B1F2F` (`Shrikhand`, sedikit miring `-3deg`) yang menumpuk (overlap) di belakang dan depan bingkai foto potret utama di tengah layar.
+   - Keterangan profesi di sudut kiri bawah dan kredit kecil di kanan bawah.
+
+2. **About & Skills Section (`AboutSkillsSection.tsx`)**:
+   - Latar belakang gelap `#3A1F3F` dengan judul besar nama lengkap dan blok *About me* di bagian atas.
+   - Layout 3 kolom di bawahnya:
+     - **Kolom Kiri**: Kartu **ID Card / Lanyard gantung** berwarna `#B9A6D0` lengkap dengan pengait atas, slot kartu, foto ID, nama, tanggal lahir, dan domisili. Buat kartu ini interaktif menggunakan Framer Motion (`drag` terbatas dan efek miring saat di-hover).
+     - **Kolom Tengah**: Kartu membulat berwarna `#F0D3DA` berisi daftar **Education** dan **Experience**.
+     - **Kolom Kanan**: Sidebar membulat berwarna `#B9A6D0` berisi **Contact** (email, telepon, media sosial), **Software Skills** dengan *animated progress bar* berwarna `#6B1F2F`, **Technical Skills** berbentuk tag pil, dan **Personal Skills**.
+   - Tutup bagian bawah section ini dengan 2 pita teks berjalan (*infinite marquee*) yang bersilangan miring sebagai transisi ke section berikutnya.
+
+3. **Projects Section dengan Kartu Kipas yang Bisa Di-Slide (`ProjectsSliderSection.tsx`)**:
+   - Latar `#F0D3DA` dengan bingkai *editorial spread* ber-border `#3A1F3F`.
+   - Header atas menampilkan badge nomor berbentuk starburst (`#B9A6D0`), subjudul proyek, dan daftar tools yang digunakan.
+   - **Area Tengah (Panggung Kartu)**: Latar gradasi `#3A1F3F` ke `#6B1F2F` berisi tumpukan kartu proyek berbentuk kipas (*fanned card deck*). Kartu tengah harus bisa digeser (*drag/swipe* ke kiri dan kanan) serta kartu di samping bisa diklik untuk berpindah proyek, lengkap dengan tombol panah kiri/kanan.
+   - **Panel Bawah**: Terbagi 2 kolom (kiri: *"tentang proyek"* dalam 2 kolom paragraf; kanan: *"peran & fokus"* berupa daftar bernomor dan tombol *"Lihat Studi Kasus"*). Konten panel bawah harus berubah secara dinamis dan mulus (`AnimatePresence`) mengikuti kartu proyek yang sedang aktif.
+
+4. **Contact & Footer (`ContactFooterSection.tsx`)**:
+   - Latar `#3A1F3F` dengan kartu ajakan kolaborasi besar berwarna `#6B1F2F`, tombol email (`#F0D3DA`), tombol media sosial, dan footer ringkas.
+
+### 4. Penyelesaian
+- Isi semua teks dengan placeholder bahasa Indonesia yang natural dan mudah diganti.
+- Pastikan tampilan responsif di layar desktop maupun mobile, dan tidak ada error TypeScript maupun ESLint.
+- Setelah semua file selesai dibuat, jalankan `npm run dev` dan verifikasi hasilnya berjalan lancar.
