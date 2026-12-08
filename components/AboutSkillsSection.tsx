@@ -304,7 +304,7 @@ export default function AboutSkillsSection() {
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#3A1F3F] text-[#F0D3DA]">
                     <AtSign className="h-3.5 w-3.5" />
                   </span>
-                  <span className="truncate">{contact.instagram}</span>
+                  <span className="truncate">@nashwarvany</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#3A1F3F] text-[#F0D3DA]">
@@ -316,7 +316,7 @@ export default function AboutSkillsSection() {
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#3A1F3F] text-[#F0D3DA]">
                     <Code2 className="h-3.5 w-3.5" />
                   </span>
-                  <span className="truncate">{contact.github}</span>
+                  <span className="truncate">https://github.com/nashwaharvani</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#3A1F3F] text-[#F0D3DA]">
