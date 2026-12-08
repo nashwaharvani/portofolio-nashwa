@@ -48,6 +48,8 @@ export const portfolioData = {
       "Exploring technology, building ideas, and creating digital solutions.",
     heroCredit: "Oleh Nashwa Harvani R",
     heroNoteTopLeft: "Hai! Senang kamu berkunjung ke portofolioku.",
+    heroNoteLine1: "Hai! Senang kamu berkunjung",
+    heroNoteLine2: "ke portofolioku.",
     heroNoteIntro: "Let me introduce myself!",
     idBadgeCode: "Informatics Student",
     status: "Mahasiswa Aktif",

@@ -286,13 +286,13 @@ export default function AboutSkillsSection() {
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#3A1F3F] text-[#F0D3DA]">
                     <Mail className="h-3.5 w-3.5" />
                   </span>
-                  <span className="truncate">{contact.email}</span>
+                  <span className="truncate">nashwaharvanirubiantono@gmail.com</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#3A1F3F] text-[#F0D3DA]">
                     <Phone className="h-3.5 w-3.5" />
                   </span>
-                  <span className="truncate">{contact.phone}</span>
+                  <span className="truncate">0822-2104-0660</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#3A1F3F] text-[#F0D3DA]">
