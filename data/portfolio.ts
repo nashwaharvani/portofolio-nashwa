@@ -4,33 +4,33 @@ export interface EducationItem {
   period: string;
 }
 
-export interface ExperienceItem {
-  company: string;
+export interface OrganizationExperienceItem {
+  organization: string;
   role: string;
   period: string;
+  highlights: string[];
 }
 
-export interface SoftwareSkill {
+export interface SoftwareSkillItem {
   code: string;
   name: string;
-  level: number; // 0 - 100
 }
 
 export interface ProjectItem {
   id: number;
   numberLabel: string;
   category: string;
+  codeName: string;
   title: string;
   subtitle: string;
   tools: string;
   year: string;
-  client: string;
+  contextLabel: string;
   cardTag: string;
   cardHeadline: string;
   cardSubline: string;
-  cardMotif: "tarot" | "zine" | "festival" | "uiux" | "packaging";
-  aboutLeft: string;
-  aboutRight: string;
+  cardMotif: "desktop" | "web" | "ml" | "datascience" | "clustering";
+  about: string;
   tasks: string[];
   caseStudySummary: string;
   deliverables: string[];
@@ -40,250 +40,286 @@ export interface ProjectItem {
 export const portfolioData = {
   profile: {
     firstName: "NASHWA",
-    lastName: "KIRANA",
-    fullName: "Nashwa Kirana Putri",
-    nickname: "Nashwa Kirana",
-    badgeRole: "Desainer Grafis",
-    heroRole: "Desainer Grafis / Ilustrator Editorial",
-    heroCredit: "Karya Nashwa Kirana",
-    heroNoteTopLeft: "Hai! Karena kamu baru mampir ke sini,",
-    heroNoteTopRight: "biar aku jadi pemandu turmu",
-    heroNoteIntro: "Ini dia",
-    birthDate: "14 Agustus 2003",
-    location: "Jakarta Selatan, Indonesia",
+    lastName: "HARVANI R",
+    fullName: "Nashwa Harvani R",
+    nickname: "Nashwa Harvani R",
+    badgeRole: "INFORMATICS ENGINEERING STUDENT",
+    heroTagline:
+      "Exploring technology, building ideas, and creating digital solutions.",
+    heroCredit: "Oleh Nashwa Harvani R",
+    heroNoteTopLeft: "Hai! Senang kamu berkunjung ke portofolioku.",
+    heroNoteIntro: "Let me introduce myself!",
+    idBadgeCode: "Informatics Student",
+    status: "Mahasiswa Aktif",
+    major: "Teknik Informatika",
+    university: "Universitas Dian Nuswantoro",
+    location: "Semarang, Jawa Tengah",
     aboutParagraphs: [
-      "Halo, saya Nashwa — lulusan Desain Komunikasi Visual yang gemar meracik tipografi ekspresif, tata letak editorial bergaya zine, dan ilustrasi bercerita.",
-      "Dengan perpaduan estetika retro scrapbook dan kepekaan visual modern, saya merancang identitas merek, publikasi cetak, serta aset digital yang terasa hangat, personal, dan mudah diingat.",
+      "Halo, saya Nashwa, mahasiswa Teknik Informatika di Universitas Dian Nuswantoro. Saya memiliki ketertarikan pada pengembangan perangkat lunak, web development, dan teknologi digital.",
+      "Saya senang mempelajari hal baru, mengeksplorasi teknologi, dan mengembangkan ide menjadi sebuah solusi digital. Melalui perkuliahan, proyek akademik, dan pengalaman organisasi, saya terus mengembangkan kemampuan teknis, komunikasi, serta kerja sama tim.",
     ],
   },
   education: [
     {
-      institution: "Institut Kesenian Jakarta",
-      degree: "S1 Desain Komunikasi Visual — Peminatan Grafis & Editorial",
-      period: "2021 – 2025",
-    },
-    {
-      institution: "SMA Negeri 70 Jakarta",
-      degree: "Jurusan Seni Rupa & Bahasa",
-      period: "2018 – 2021",
-    },
-  ] satisfies EducationItem[],
-  experience: [
-    {
-      company: "Studio Rupa Aksara",
-      role: "Junior Graphic & Editorial Designer",
+      institution: "Universitas Dian Nuswantoro (UDINUS)",
+      degree: "S1 Teknik Informatika",
       period: "2024 – Sekarang",
     },
     {
-      company: "Kolektif Zine Ruang Kertas",
-      role: "Kontributor Tata Letak & Ilustrator",
-      period: "2023 – 2025",
+      institution: "SMA Boarding School Hidayatullah Kudus",
+      degree: "Pendidikan Menengah Atas",
+      period: "Lulus 2023",
+    },
+  ] satisfies EducationItem[],
+  organizationExperiences: [
+    {
+      organization: "HMTI UDINUS",
+      role: "Sekretaris Bidang Infokom",
+      period: "2025 – 2026",
+      highlights: [
+        "Mengelola akun Instagram HMTI serta membuat dan mempublikasikan konten informasi untuk Instagram dan TikTok.",
+        "Menjadi MC Seminar Nasional Informatika dengan lebih dari 200 peserta.",
+        "Berkoordinasi langsung dengan dekan, kaprodi, dan dosen dalam kegiatan organisasi.",
+      ],
     },
     {
-      company: "Festival Nada Senja",
-      role: "Desainer Identitas Visual (Magang)",
-      period: "2023",
+      organization: "Dinus Inside 2026",
+      role: "Bendahara Umum",
+      period: "Juli – September 2026",
+      highlights: [
+        "Mengelola dan mencatat pemasukan serta pengeluaran dana kegiatan.",
+        "Memantau penggunaan anggaran sesuai kebutuhan setiap divisi.",
+        "Berkoordinasi langsung dengan Koormawa, dosen, dan kaprodi terkait kebutuhan anggaran dan pelaksanaan kegiatan.",
+      ],
     },
     {
-      company: "Proyek Lepas (Freelance)",
-      role: "Branding, Poster Event & Social Media Kit",
-      period: "2022 – Sekarang",
+      organization: "PPKO BEM FIK UDINUS",
+      role: "Volunteer – Sie Humas",
+      period: "Januari – Agustus 2026",
+      highlights: [
+        "Menyampaikan informasi kegiatan melalui live report.",
+        "Mendukung publikasi informasi selama kegiatan berlangsung.",
+        "Berkoordinasi dengan tim untuk memastikan penyampaian informasi berjalan dengan baik.",
+      ],
     },
-  ] satisfies ExperienceItem[],
+  ] satisfies OrganizationExperienceItem[],
   contact: {
-    email: "halo.nashwakirana@gmail.com",
-    phone: "+62 812-3456-7890",
-    city: "Kemang, Jakarta Selatan",
-    instagram: "@nashwa.kreatif",
-    behance: "behance.net/nashwakirana",
-    linkedin: "linkedin.com/in/nashwakirana",
+    smallPrompt: "Punya proyek, peluang magang, atau ide kolaborasi?",
+    headlineStart: "Mari terhubung dan",
+    headlineAccent: "berkembang bersama.",
+    description:
+      "Saya terbuka untuk kesempatan magang, kolaborasi proyek, dan pengalaman baru di bidang teknologi informasi. Jangan ragu untuk menghubungi saya!",
+    email: "[Email aktif]",
+    phone: "[Nomor WhatsApp]",
+    city: "Semarang, Jawa Tengah",
+    instagram: "[Username Instagram]",
+    linkedin: "[Link LinkedIn]",
+    github: "[Link GitHub]",
+    website: "[Link Website]",
   },
   softwareSkills: [
-    { code: "Ai", name: "Adobe Illustrator", level: 92 },
-    { code: "Ps", name: "Adobe Photoshop", level: 88 },
-    { code: "Id", name: "Adobe InDesign", level: 85 },
-    { code: "Fg", name: "Figma", level: 84 },
-    { code: "Ae", name: "After Effects", level: 76 },
-    { code: "Pr", name: "Premiere Pro", level: 72 },
-  ] satisfies SoftwareSkill[],
+    { code: "Jv", name: "Java" },
+    { code: "Py", name: "Python" },
+    { code: "Php", name: "PHP" },
+    { code: "C++", name: "C++" },
+    { code: "</>", name: "HTML & CSS" },
+    { code: "SQL", name: "MySQL" },
+    { code: "DB", name: "phpMyAdmin" },
+    { code: "VS", name: "Visual Studio Code" },
+    { code: "NB", name: "NetBeans" },
+    { code: "Fg", name: "Figma" },
+    { code: "Cv", name: "Canva" },
+    { code: "Cc", name: "CapCut" },
+    { code: "Of", name: "Microsoft Office" },
+  ] satisfies SoftwareSkillItem[],
   technicalSkills: [
-    "Desain Editorial",
-    "Ilustrasi Vektor",
-    "Identitas Merek",
-    "Tipografi Kustom",
+    "Software Development",
+    "Web Development",
+    "Desktop Application Development",
+    "Database Management",
+    "Machine Learning",
     "UI/UX Design",
-    "Desain Kemasan",
+    "Data Processing",
   ],
   personalSkills: [
-    "Kolaborasi lintas tim kreatif",
-    "Manajemen waktu & tenggat cetak",
-    "Riset konsep & storytelling visual",
-    "Komunikasi presentasi klien",
+    "Problem Solving",
+    "Communication Skills",
+    "Teamwork & Collaboration",
+    "Time Management",
+    "Adaptability",
+    "Public Speaking",
+    "Event Coordination",
+    "Responsibility",
   ],
-  marqueeTop: [
-    "01. Desain Editorial & Zine",
-    "02. Identitas Visual Festival",
-    "03. Ilustrasi & Kartu Cerita",
-    "04. Antarmuka UI/UX",
-    "05. Kemasan Artisan",
+  marqueeItems: [
+    "01. DESKTOP APPLICATION",
+    "02. WEB DEVELOPMENT",
+    "03. MACHINE LEARNING",
+    "04. DATA MINING",
+    "05. UI/UX DESIGN",
+    "DATABASE MANAGEMENT",
+    "SOFTWARE DEVELOPMENT",
   ],
-  marqueeBottom: [
-    "PORTOFOLIO PILIHAN 2023–2026",
-    "RETRO SCRAPBOOK & EDITORIAL",
-    "TIPOGRAFI EKSPRESIF",
-    "ARAHAN SENI KREATIF",
-    "CETAK & DIGITAL",
-  ],
+  projectsSection: {
+    heading: "Karya & Eksplorasi Teknologi",
+    intro:
+      "Berikut beberapa proyek akademik dan eksplorasi teknologi yang pernah saya kerjakan sebagai bagian dari proses belajar dan pengembangan kemampuan di bidang Informatika.",
+  },
   projects: [
     {
       id: 1,
       numberLabel: "1",
-      category: "Ilustrasi & Motion Graphics",
-      title: "Kartu Cerita — Acara Talkshow Interaktif",
-      subtitle: "Paket grafis pembuka & dek kartu ilustrasi untuk acara YouTube",
-      tools: "Photoshop, After Effects, Illustrator",
-      year: "2025",
-      client: "Kanal Cerita Malam",
-      cardTag: "EDISI PERTAMA • 2025",
-      cardHeadline: "Kartu Cerita",
-      cardSubline: "Dek Ilustrasi & Bumper Animasi",
-      cardMotif: "tarot",
-      aboutLeft:
-        "«Kartu Cerita» adalah program bincang santai yang mempertemukan sudut pandang psikolog dan pembaca simbol kartu untuk mengupas karakter tokoh kreatif. Proyek ini memadukan nuansa mistis hangat dengan humor segar.",
-      aboutRight:
-        "Pendekatan visual dirancang menyerupai dek kartu kolektor dan panggung teater mini: warna ungu plum berpadu emas pudar, tekstur kertas tua, serta tipografi serif bergaya vintage.",
+      category: "Desktop Application",
+      codeName: "MINIMARKET CASHIER",
+      title: "Aplikasi Kasir MiniMarket Berbasis Desktop",
+      subtitle: "Aplikasi Kasir MiniMarket Berbasis Desktop",
+      tools: "Java Swing, MySQL, NetBeans",
+      year: "Proyek Akademik",
+      contextLabel: "MINIMARKET CASHIER",
+      cardTag: "DESKTOP APP • 01",
+      cardHeadline: "MiniMarket Cashier",
+      cardSubline: "Java Swing & MySQL",
+      cardMotif: "desktop",
+      about:
+        "Aplikasi kasir desktop yang dikembangkan untuk membantu proses pengelolaan produk, kategori, transaksi, dan laporan penjualan.",
       tasks: [
-        "Merancang gaya visual utama yang memancarkan karakter hangat dan misterius acara",
-        "Membuat ilustrasi dek kartu kustom beserta animasi pembuka dan transisi segmen",
+        "Mengembangkan antarmuka aplikasi menggunakan Java Swing.",
+        "Membuat fitur CRUD untuk pengelolaan data.",
+        "Mengintegrasikan aplikasi dengan database MySQL.",
       ],
       caseStudySummary:
-        "Untuk menjaga keseimbangan antara estetika mistis dan nuansa pop editorial, seluruh elemen visual dibangun dengan grid kartu 5:7, tekstur grain halus, serta palet Plum Ink dan Soft Lavender yang konsisten di thumbnail maupun bumper video.",
+        "Dirancang sebagai solusi kasir terintegrasi untuk operasional minimarket agar pencatatan stok produk, kategori barang, perhitungan transaksi harian, hingga rekap laporan penjualan berjalan terstruktur dengan basis data relasional MySQL.",
       deliverables: [
-        "12 Ilustrasi Kartu Karakter",
-        "Animasi Bumper Opening 15 Detik",
-        "Template Thumbnail & Lower Third",
+        "Antarmuka Desktop Java Swing",
+        "Modul CRUD Produk, Kategori & Transaksi",
+        "Integrasi & Skema Database MySQL",
       ],
-      impact: "Meningkatkan retensi penonton intro sebesar 34% dalam 6 episode perdana.",
+      impact:
+        "Mempercepat alur pencatatan transaksi kasir serta meminimalkan kesalahan perhitungan stok dan laporan penjualan.",
     },
     {
       id: 2,
       numberLabel: "2",
-      category: "Desain Editorial & Zine",
-      title: "Majalah Indie «Sajak Senja» Vol. 04",
-      subtitle: "Tata letak majalah cetak 64 halaman bertema budaya kopi & musik kamar",
-      tools: "Adobe InDesign, Photoshop",
-      year: "2025",
-      client: "Ruang Kertas Collective",
-      cardTag: "CETAK TERBATAS • VOL. 04",
-      cardHeadline: "Sajak Senja",
-      cardSubline: "Zine Budaya Pop & Esai Visual",
-      cardMotif: "zine",
-      aboutLeft:
-        "Edisi keempat «Sajak Senja» mengangkat kisah ruang dengar musik independen, kedai kopi mungil, dan catatan harian para musisi kamar di Jakarta dan Bandung.",
-      aboutRight:
-        "Setiap halaman disusun bak lembar scrapbook: tempelan catatan tulisan tangan, foto bernuansa duotone burgundy, dan tata kolom majalah klasik yang tetap nyaman dibaca.",
+      category: "Web Development",
+      codeName: "OMNIHOUSE",
+      title: "Platform Informasi dan Pencarian Properti",
+      subtitle: "Platform Informasi dan Pencarian Properti",
+      tools: "PHP, HTML, CSS, MySQL",
+      year: "Proyek Web",
+      contextLabel: "OMNIHOUSE",
+      cardTag: "WEB PLATFORM • 02",
+      cardHeadline: "OMNIHOUSE",
+      cardSubline: "Property Search Platform",
+      cardMotif: "web",
+      about:
+        "OMNIHOUSE merupakan konsep platform digital yang menghubungkan pencari properti dengan penjual maupun agen melalui satu platform.",
       tasks: [
-        "Menyusun sistem grid editorial asimetris untuk 64 halaman cetak risograph",
-        "Mengolah foto dokumenter dengan efek halftone dan tipografi judul kustom",
+        "Merancang konsep dan alur penggunaan platform.",
+        "Mengembangkan fitur informasi dan pengelolaan properti.",
+        "Memperhatikan kemudahan navigasi dan pengalaman pengguna.",
       ],
       caseStudySummary:
-        "Proses produksi mengutamakan keterbacaan teks panjang dengan tetap memberi kejutan visual di tiap pergantian bab melalui kolase guntingan kertas, stempel nomor halaman starburst, dan sisipan poster lipat.",
+        "Dibangun untuk menyederhanakan pencarian informasi hunian secara terpusat antara calon pembeli, penjual, dan agen properti dengan struktur halaman yang informatif, terorganisir, dan mudah dinavigasi.",
       deliverables: [
-        "Layout Cetak 64 Halaman (Siap Risograph)",
-        "Poster Lipat Tengah Ukuran A3",
-        "Kit Promosi Feed & Story Instagram",
+        "Perancangan Alur Pengguna & Konsep Sistem",
+        "Halaman Katalog & Detail Properti Berbasis PHP/HTML/CSS",
+        "Pengelolaan Data Properti Terhubung MySQL",
       ],
-      impact: "Cetakan perdana sebanyak 500 eksemplar habis terjual dalam 10 hari peluncuran.",
+      impact:
+        "Memberikan pengalaman pencarian dan pengelolaan informasi properti yang lebih terarah dalam satu antarmuka web.",
     },
     {
       id: 3,
       numberLabel: "3",
-      category: "Identitas Visual Festival",
-      title: "Festival Musik «Gema Nusantara»",
-      subtitle: "Sistem identitas visual, poster panggung, dan gelang tiket festival",
-      tools: "Illustrator, After Effects, Figma",
-      year: "2024",
-      client: "Kolektif Nada Indonesia",
-      cardTag: "FESTIVAL MUSIK • 2024",
-      cardHeadline: "Gema Nusantara",
-      cardSubline: "Identitas Visual & Merchandise",
-      cardMotif: "festival",
-      aboutLeft:
-        "«Gema Nusantara» menghadirkan 18 penampil lintas genre dalam suasana festival taman kota selama dua hari penuh. Identitas visual harus terasa meriah dari jarak jauh.",
-      aboutRight:
-        "Sistem grafis terinspirasi pita kaset retro, stiker tiket konser tahun 90-an, dan motif gelombang suara yang diulang secara dinamis pada spanduk maupun layar LED.",
+      category: "Machine Learning",
+      codeName: "EMPLOYEE BURNOUT PREDICTION",
+      title: "Prediksi Burnout Karyawan",
+      subtitle: "Prediksi Burnout Karyawan",
+      tools: "Python, Machine Learning, Streamlit",
+      year: "Eksplorasi ML",
+      contextLabel: "EMPLOYEE BURNOUT",
+      cardTag: "MACHINE LEARNING • 03",
+      cardHeadline: "Employee Burnout",
+      cardSubline: "Prediction App with Streamlit",
+      cardMotif: "ml",
+      about:
+        "Proyek machine learning untuk mengembangkan aplikasi prediksi burnout karyawan berdasarkan data yang telah diproses.",
       tasks: [
-        "Mengembangkan logo utama, palet warna turunan, serta ikonografi panggung",
-        "Mendesain rangkaian poster lineup, ID card panitia, dan paket merchandise resmi",
+        "Melakukan preprocessing dataset.",
+        "Mengimplementasikan model machine learning.",
+        "Mengintegrasikan model ke dalam aplikasi Streamlit.",
       ],
       caseStudySummary:
-        "Konsep pita suara berulang memudahkan tim produksi mengadaptasi desain ke berbagai media, mulai dari lanyard kru, totebag sablon, hingga visual gerak di panggung utama.",
+        "Mengolah fitur-fitur beban kerja dan faktor lingkungan karyawan melalui tahap pembersihan data sebelum melatih model prediktif yang kemudian dibungkus ke dalam antarmuka web interaktif berbasis Streamlit.",
       deliverables: [
-        "Pedoman Identitas Visual (Brand Book)",
-        "Seri Poster Lineup & Wayfinding Venue",
-        "Desain Lanyard, Wristband & Kaos Festival",
+        "Pipeline Preprocessing Dataset Python",
+        "Pelatihan & Evaluasi Model Machine Learning",
+        "Aplikasi Web Prediksi Interaktif Streamlit",
       ],
-      impact: "Menjangkau lebih dari 8.500 pengunjung dan diarsipkan dalam pameran desain lokal.",
+      impact:
+        "Menghasilkan prototipe prediksi tingkat risiko burnout secara instan berdasarkan parameter input pengguna.",
     },
     {
       id: 4,
       numberLabel: "4",
-      category: "Desain Antarmuka UI/UX",
-      title: "Aplikasi Jurnal «Catatan Hati»",
-      subtitle: "Eksplorasi desain antarmuka aplikasi pencatat suasana hati bergaya analog",
-      tools: "Figma, Illustrator",
-      year: "2024",
-      client: "Eksplorasi Produk Digital",
-      cardTag: "UI/UX & INTERAKSI • 2024",
-      cardHeadline: "Catatan Hati",
-      cardSubline: "Jurnal Digital Rasa Buku Tulis",
-      cardMotif: "uiux",
-      aboutLeft:
-        "Banyak aplikasi jurnal terasa kaku seperti formulir. «Catatan Hati» dirancang agar pengguna merasa sedang menulis di buku catatan saku dengan stiker suasana hati.",
-      aboutRight:
-        "Kartu entri harian menggunakan sudut membulat lembut, tekstur kertas pink pastel, dan interaksi geser kartu untuk meninjau kilas balik emosi mingguan.",
+      category: "Data Science & Machine Learning",
+      codeName: "STUDENT DEPRESSION DETECTION",
+      title: "Student Depression Detection",
+      subtitle: "Student Depression Detection",
+      tools: "Python, Dataset Analysis, Machine Learning",
+      year: "Eksplorasi Data",
+      contextLabel: "STUDENT DEPRESSION",
+      cardTag: "DATA SCIENCE • 04",
+      cardHeadline: "Depression Detection",
+      cardSubline: "Classification & Survey Analysis",
+      cardMotif: "datascience",
+      about:
+        "Proyek klasifikasi menggunakan dataset survei mahasiswa untuk mengeksplorasi penerapan machine learning dalam analisis data.",
       tasks: [
-        "Meriset kebiasaan menulis jurnal pengguna muda serta menyusun alur layar utama",
-        "Membangun design system komponen kartu, ikon stiker ekspresi, dan prototipe interaktif",
+        "Menganalisis atribut pada dataset.",
+        "Melakukan pengolahan data.",
+        "Mengeksplorasi metode klasifikasi machine learning.",
       ],
       caseStudySummary:
-        "Dengan membatasi jumlah langkah pencatatan menjadi tiga ketukan saja, pengalaman harian terasa ringan sekaligus memuaskan secara visual berkat micro-interaction kartu yang responsif.",
+        "Mengeksplorasi korelasi antar-atribut tekanan akademik, kebiasaan tidur, serta faktor keseharian pada dataset survei mahasiswa untuk menguji efektivitas beberapa algoritma klasifikasi.",
       deliverables: [
-        "Wireframe & User Flow 18 Layar",
-        "Design System & Paket 24 Stiker Mood",
-        "Prototipe Interaktif Figma",
+        "Exploratory Data Analysis (EDA) Atribut Survei",
+        "Normalisasi & Encoding Data Mahasiswa",
+        "Komparasi Model Klasifikasi Machine Learning",
       ],
-      impact: "Memperoleh skor kegunaan 94/100 pada sesi uji coba bersama 15 responden.",
+      impact:
+        "Memperdalam pemahaman tentang penyiapan data survei dan pemilihan fitur untuk kasus klasifikasi kesehatan mental.",
     },
     {
       id: 5,
       numberLabel: "5",
-      category: "Desain Kemasan & Branding",
-      title: "Koleksi Teh Artisan «Rona Daun»",
-      subtitle: "Identitas merek & desain kemasan kaleng teh seduh bunga nusantara",
-      tools: "Illustrator, Photoshop",
-      year: "2026",
-      client: "Rona Daun Botanicals",
-      cardTag: "KEMASAN ARTISAN • 2026",
-      cardHeadline: "Rona Daun",
-      cardSubline: "Kemasan Kaleng & Kartu Seduh",
-      cardMotif: "packaging",
-      aboutLeft:
-        "«Rona Daun» meracik teh hitam, melati, dan rosela dari perkebunan lokal menjadi kemasan hadiah yang cocok untuk generasi muda penikmat ritual minum teh sore.",
-      aboutRight:
-        "Setiap varian dibedakan lewat ilustrasi botani tangan, segel pita kertas bermotif stempel pos, serta kartu panduan suhu seduh di dalam kotak.",
+      category: "Data Mining",
+      codeName: "CUSTOMER SEGMENTATION",
+      title: "Analisis Segmentasi Pelanggan E-Commerce",
+      subtitle: "Analisis Segmentasi Pelanggan E-Commerce",
+      tools: "Python, K-Means, Hierarchical Clustering",
+      year: "Data Mining",
+      contextLabel: "CUSTOMER SEGMENTATION",
+      cardTag: "DATA MINING • 05",
+      cardHeadline: "Customer Segmentation",
+      cardSubline: "K-Means & Hierarchical Clustering",
+      cardMotif: "clustering",
+      about:
+        "Proyek analisis data untuk mengelompokkan pelanggan e-commerce berdasarkan karakteristik tertentu menggunakan metode clustering.",
       tasks: [
-        "Menciptakan ilustrasi botani untuk tiga varian rasa utama beserta pola latar kemasan",
-        "Menyiapkan file cetak die-cut kaleng silinder dan kartu ucapan edisi hadiah",
+        "Menerapkan algoritma K-Means.",
+        "Mengeksplorasi Hierarchical Clustering.",
+        "Menganalisis hasil pengelompokan pelanggan.",
       ],
       caseStudySummary:
-        "Penggunaan bahan kertas bertekstur katun untuk label balut kaleng memberikan kesan taktil yang selaras dengan gaya scrapbook, sekaligus menonjol di rak toko konsep.",
+        "Mengidentifikasi pola perilaku belanja pelanggan e-commerce dengan membandingkan pengelompokan K-Means dan Hierarchical Clustering guna menemukan segmen pelanggan yang paling representatif.",
       deliverables: [
-        "3 Desain Label Kaleng Teh + Kotak Hadiah",
-        "Kartu Panduan Seduh Dua Sisi",
-        "Mockup Presentasi & Panduan Cetak Foil",
+        "Implementasi Algoritma K-Means Clustering",
+        "Eksplorasi Dendrogram & Hierarchical Clustering",
+        "Interpretasi Profil Segmen Pelanggan",
       ],
-      impact: "Membantu peluncuran di 12 gerai toko kurasi gaya hidup di Jakarta dan Yogyakarta.",
+      impact:
+        "Memberikan gambaran segmentasi pelanggan yang jelas sebagai dasar penyusunan strategi pemasaran berbasis data.",
     },
   ] satisfies ProjectItem[],
 };

@@ -2,7 +2,13 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, type PanInfo } from "framer-motion";
-import { ChevronLeft, ChevronRight, ArrowUpRight, X, CheckCircle2 } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ArrowUpRight,
+  X,
+  CheckCircle2,
+} from "lucide-react";
 import { portfolioData, type ProjectItem } from "@/data/portfolio";
 
 function StarburstBadge({ label }: { label: string }) {
@@ -36,20 +42,20 @@ function ProjectCardArtwork({ project }: { project: ProjectItem }) {
       {/* Latar gradasi & pola titik */}
       <div
         className={`pointer-events-none absolute inset-0 ${
-          motif === "tarot"
+          motif === "desktop"
             ? "bg-gradient-to-b from-[#3A1F3F] via-[#562A63] to-[#29132E]"
-            : motif === "zine"
+            : motif === "web"
             ? "bg-gradient-to-br from-[#6B1F2F] via-[#4C1A2D] to-[#3A1F3F]"
-            : motif === "festival"
+            : motif === "ml"
             ? "bg-gradient-to-tr from-[#3A1F3F] via-[#6B1F2F] to-[#8C4563]"
-            : motif === "uiux"
+            : motif === "datascience"
             ? "bg-gradient-to-b from-[#4B2D57] via-[#3A1F3F] to-[#6B1F2F]"
             : "bg-gradient-to-br from-[#3A1F3F] via-[#4D2A42] to-[#6B1F2F]"
         }`}
       />
       <div className="halftone-overlay pointer-events-none absolute inset-0 opacity-30" />
 
-      {/* Bingkai dalam kartu ala tarot/zine */}
+      {/* Bingkai dalam kartu ala zine / tech deck */}
       <div className="relative z-10 flex h-full flex-col justify-between rounded-xl border border-[#B9A6D0]/55 p-3">
         {/* Header kartu */}
         <div className="flex items-center justify-between text-[10px] font-bold tracking-widest text-[#B9A6D0] uppercase">
@@ -57,75 +63,116 @@ function ProjectCardArtwork({ project }: { project: ProjectItem }) {
           <span>★ 0{project.id}</span>
         </div>
 
-        {/* Ilustrasi tengah per motif */}
+        {/* Ilustrasi tengah per motif proyek Informatika */}
         <div className="my-auto flex flex-col items-center justify-center py-2 text-center">
-          {motif === "tarot" && (
+          {motif === "desktop" && (
             <svg viewBox="0 0 120 110" className="mb-2 h-24 w-24" aria-hidden="true">
-              <circle cx="60" cy="55" r="38" fill="#B9A6D0" opacity="0.2" />
-              <path
-                d="M60 12 C74 34, 92 44, 104 55 C92 66, 74 76, 60 98 C46 76, 28 66, 16 55 C28 44, 46 34, 60 12 Z"
-                fill="none"
-                stroke="#F0D3DA"
+              <rect
+                x="18"
+                y="18"
+                width="84"
+                height="58"
+                rx="8"
+                fill="#F0D3DA"
+                stroke="#B9A6D0"
                 strokeWidth="2.5"
               />
-              <circle cx="60" cy="55" r="14" fill="#6B1F2F" stroke="#F0D3DA" strokeWidth="2.5" />
-              <path d="M60 32 V40 M60 70 V78 M37 55 H45 M75 55 H83" stroke="#B9A6D0" strokeWidth="2" />
+              <rect x="24" y="24" width="72" height="10" rx="3" fill="#3A1F3F" />
+              <rect x="24" y="40" width="38" height="28" rx="4" fill="#B9A6D0" />
+              <rect x="66" y="40" width="30" height="12" rx="3" fill="#6B1F2F" />
+              <rect x="66" y="56" width="30" height="12" rx="3" fill="#3A1F3F" />
+              <path d="M48 76 L44 92 H76 L72 76" fill="#B9A6D0" />
+              <rect x="36" y="90" width="48" height="5" rx="2.5" fill="#F0D3DA" />
             </svg>
           )}
-          {motif === "zine" && (
+          {motif === "web" && (
             <svg viewBox="0 0 120 110" className="mb-2 h-24 w-24" aria-hidden="true">
-              <rect x="20" y="18" width="44" height="72" rx="4" fill="#F0D3DA" stroke="#3A1F3F" strokeWidth="2" />
-              <rect x="56" y="18" width="44" height="72" rx="4" fill="#B9A6D0" stroke="#3A1F3F" strokeWidth="2" />
-              <circle cx="42" cy="44" r="11" fill="#6B1F2F" />
-              <line x1="65" y1="36" x2="90" y2="36" stroke="#3A1F3F" strokeWidth="3" />
-              <line x1="65" y1="48" x2="90" y2="48" stroke="#3A1F3F" strokeWidth="2" />
-              <line x1="65" y1="58" x2="84" y2="58" stroke="#3A1F3F" strokeWidth="2" />
-              <line x1="28" y1="68" x2="54" y2="68" stroke="#3A1F3F" strokeWidth="2.5" />
-            </svg>
-          )}
-          {motif === "festival" && (
-            <svg viewBox="0 0 120 110" className="mb-2 h-24 w-24" aria-hidden="true">
-              {[24, 38, 52, 66, 80, 94].map((x, idx) => {
-                const heights = [28, 52, 72, 46, 64, 34];
-                const h = heights[idx];
-                return (
-                  <rect
-                    key={x}
-                    x={x}
-                    y={55 - h / 2}
-                    width="8"
-                    height={h}
-                    rx="4"
-                    fill={idx % 2 === 0 ? "#F0D3DA" : "#B9A6D0"}
-                  />
-                );
-              })}
-            </svg>
-          )}
-          {motif === "uiux" && (
-            <svg viewBox="0 0 120 110" className="mb-2 h-24 w-24" aria-hidden="true">
-              <rect x="34" y="12" width="52" height="86" rx="10" fill="#F0D3DA" stroke="#B9A6D0" strokeWidth="2.5" />
-              <rect x="42" y="24" width="36" height="22" rx="5" fill="#6B1F2F" />
-              <circle cx="52" cy="60" r="7" fill="#B9A6D0" />
-              <rect x="64" y="55" width="14" height="10" rx="3" fill="#3A1F3F" />
-              <rect x="42" y="74" width="36" height="12" rx="6" fill="#3A1F3F" />
-            </svg>
-          )}
-          {motif === "packaging" && (
-            <svg viewBox="0 0 120 110" className="mb-2 h-24 w-24" aria-hidden="true">
-              <rect x="36" y="24" width="48" height="68" rx="8" fill="#B9A6D0" stroke="#F0D3DA" strokeWidth="2.5" />
-              <rect x="34" y="16" width="52" height="12" rx="4" fill="#F0D3DA" />
-              <path
-                d="M60 40 C72 48, 72 68, 60 76 C48 68, 48 48, 60 40 Z"
-                fill="#6B1F2F"
-                stroke="#F0D3DA"
-                strokeWidth="2"
+              <rect
+                x="16"
+                y="18"
+                width="88"
+                height="74"
+                rx="8"
+                fill="#F0D3DA"
+                stroke="#B9A6D0"
+                strokeWidth="2.5"
               />
-              <line x1="60" y1="45" x2="60" y2="75" stroke="#F0D3DA" strokeWidth="1.5" />
+              <rect x="16" y="18" width="88" height="16" rx="6" fill="#3A1F3F" />
+              <circle cx="26" cy="26" r="2.5" fill="#F0D3DA" />
+              <circle cx="34" cy="26" r="2.5" fill="#B9A6D0" />
+              <circle cx="42" cy="26" r="2.5" fill="#6B1F2F" />
+              {/* Ikon rumah properti di tengah */}
+              <path
+                d="M40 60 L60 44 L80 60 V80 H40 Z"
+                fill="#6B1F2F"
+                stroke="#3A1F3F"
+                strokeWidth="2.2"
+                strokeLinejoin="round"
+              />
+              <rect x="55" y="65" width="10" height="15" rx="2" fill="#F0D3DA" />
+            </svg>
+          )}
+          {motif === "ml" && (
+            <svg viewBox="0 0 120 110" className="mb-2 h-24 w-24" aria-hidden="true">
+              {/* Jaringan simpul & gauge prediksi */}
+              <line x1="30" y1="35" x2="60" y2="25" stroke="#B9A6D0" strokeWidth="2" />
+              <line x1="30" y1="35" x2="60" y2="55" stroke="#B9A6D0" strokeWidth="2" />
+              <line x1="30" y1="75" x2="60" y2="55" stroke="#B9A6D0" strokeWidth="2" />
+              <line x1="30" y1="75" x2="60" y2="85" stroke="#B9A6D0" strokeWidth="2" />
+              <line x1="60" y1="25" x2="90" y2="55" stroke="#F0D3DA" strokeWidth="2.2" />
+              <line x1="60" y1="55" x2="90" y2="55" stroke="#F0D3DA" strokeWidth="2.2" />
+              <line x1="60" y1="85" x2="90" y2="55" stroke="#F0D3DA" strokeWidth="2.2" />
+              <circle cx="30" cy="35" r="8" fill="#B9A6D0" stroke="#F0D3DA" strokeWidth="2" />
+              <circle cx="30" cy="75" r="8" fill="#B9A6D0" stroke="#F0D3DA" strokeWidth="2" />
+              <circle cx="60" cy="25" r="7" fill="#F0D3DA" />
+              <circle cx="60" cy="55" r="9" fill="#6B1F2F" stroke="#F0D3DA" strokeWidth="2" />
+              <circle cx="60" cy="85" r="7" fill="#F0D3DA" />
+              <circle cx="90" cy="55" r="11" fill="#F0D3DA" stroke="#3A1F3F" strokeWidth="2.5" />
+            </svg>
+          )}
+          {motif === "datascience" && (
+            <svg viewBox="0 0 120 110" className="mb-2 h-24 w-24" aria-hidden="true">
+              <rect
+                x="22"
+                y="18"
+                width="76"
+                height="74"
+                rx="10"
+                fill="#F0D3DA"
+                stroke="#B9A6D0"
+                strokeWidth="2.5"
+              />
+              <line x1="34" y1="76" x2="86" y2="76" stroke="#3A1F3F" strokeWidth="2.5" />
+              <line x1="34" y1="30" x2="34" y2="76" stroke="#3A1F3F" strokeWidth="2.5" />
+              <rect x="42" y="54" width="10" height="22" rx="2" fill="#6B1F2F" />
+              <rect x="57" y="42" width="10" height="34" rx="2" fill="#3A1F3F" />
+              <rect x="72" y="34" width="10" height="42" rx="2" fill="#B9A6D0" />
+              <path
+                d="M42 46 L58 34 L76 28"
+                fill="none"
+                stroke="#6B1F2F"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          )}
+          {motif === "clustering" && (
+            <svg viewBox="0 0 120 110" className="mb-2 h-24 w-24" aria-hidden="true">
+              <circle cx="40" cy="40" r="18" fill="#B9A6D0" opacity="0.28" stroke="#B9A6D0" strokeDasharray="4 3" strokeWidth="1.8" />
+              <circle cx="80" cy="44" r="16" fill="#F0D3DA" opacity="0.24" stroke="#F0D3DA" strokeDasharray="4 3" strokeWidth="1.8" />
+              <circle cx="62" cy="76" r="18" fill="#6B1F2F" opacity="0.45" stroke="#F0D3DA" strokeDasharray="4 3" strokeWidth="1.8" />
+              <circle cx="34" cy="36" r="4" fill="#B9A6D0" />
+              <circle cx="44" cy="44" r="4" fill="#B9A6D0" />
+              <circle cx="38" cy="48" r="3.5" fill="#F0D3DA" />
+              <circle cx="76" cy="40" r="4" fill="#F0D3DA" />
+              <circle cx="85" cy="48" r="4" fill="#F0D3DA" />
+              <circle cx="58" cy="74" r="4.5" fill="#F0D3DA" />
+              <circle cx="68" cy="78" r="4" fill="#B9A6D0" />
+              <circle cx="60" cy="84" r="3.5" fill="#F0D3DA" />
             </svg>
           )}
 
-          <h4 className="font-display text-2xl leading-none tracking-tight text-[#F0D3DA] sm:text-[26px]">
+          <h4 className="font-display text-xl leading-tight tracking-tight text-[#F0D3DA] sm:text-2xl">
             {project.cardHeadline}
           </h4>
           <p className="mt-1.5 font-serif text-xs text-[#B9A6D0] italic sm:text-sm">
@@ -135,8 +182,8 @@ function ProjectCardArtwork({ project }: { project: ProjectItem }) {
 
         {/* Footer kartu */}
         <div className="flex items-center justify-between border-t border-[#B9A6D0]/30 pt-2 text-[10px] font-semibold text-[#F0D3DA]/80">
-          <span>{project.client}</span>
-          <span>{project.year}</span>
+          <span className="truncate">{project.contextLabel}</span>
+          <span className="shrink-0">{project.year}</span>
         </div>
       </div>
     </div>
@@ -144,7 +191,7 @@ function ProjectCardArtwork({ project }: { project: ProjectItem }) {
 }
 
 export default function ProjectsSliderSection() {
-  const { projects } = portfolioData;
+  const { projects, projectsSection } = portfolioData;
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
@@ -189,24 +236,27 @@ export default function ProjectsSliderSection() {
       className="paper-grain relative border-t-4 border-[#3A1F3F] px-4 py-16 sm:px-8 sm:py-24"
     >
       <div className="mx-auto max-w-6xl">
-        {/* Judul pengantar kecil di atas bingkai editorial spread */}
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
+        {/* Judul bagian & teks pengantar */}
+        <div className="mb-7 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
             <p className="font-hand text-2xl font-bold text-[#6B1F2F] sm:text-3xl">
               Geser atau klik kartu di bawah ini ✦
             </p>
             <h2 className="font-serif text-3xl font-bold text-[#3A1F3F] sm:text-4xl">
-              Karya &amp; Studi Kasus Pilihan
+              {projectsSection.heading}
             </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#3A1F3F]/85 sm:text-[15px]">
+              {projectsSection.intro}
+            </p>
           </div>
-          <span className="rounded-full border-2 border-[#3A1F3F] bg-[#B9A6D0] px-4 py-1 text-xs font-bold tracking-wider text-[#3A1F3F] uppercase">
+          <span className="self-start rounded-full border-2 border-[#3A1F3F] bg-[#B9A6D0] px-4 py-1 text-xs font-bold tracking-wider text-[#3A1F3F] uppercase lg:self-end">
             Proyek {activeIndex + 1} dari {total}
           </span>
         </div>
 
         {/* Bingkai Editorial Spread ber-border #3A1F3F */}
         <div className="overflow-hidden rounded-[28px] border-[3px] border-[#3A1F3F] bg-[#F0D3DA] shadow-[10px_12px_0_#3A1F3F]">
-          {/* HEADER ATAS: Starburst badge, subjudul proyek, daftar tools */}
+          {/* HEADER ATAS: Starburst badge, subjudul proyek, daftar teknologi */}
           <div className="border-b-[3px] border-[#3A1F3F] bg-[#F7E6EA] px-4 py-3 sm:px-8 sm:py-4">
             <AnimatePresence mode="wait">
               <motion.div
@@ -221,7 +271,7 @@ export default function ProjectsSliderSection() {
                   <StarburstBadge label={activeProject.numberLabel} />
                   <div>
                     <span className="block text-[11px] font-bold tracking-widest text-[#6B1F2F] uppercase">
-                      {activeProject.category}
+                      {activeProject.category} • {activeProject.codeName}
                     </span>
                     <p className="font-serif text-base font-semibold text-[#3A1F3F] italic sm:text-lg">
                       {activeProject.subtitle}
@@ -231,7 +281,7 @@ export default function ProjectsSliderSection() {
 
                 <div className="self-end text-right sm:self-center">
                   <span className="block text-[10px] font-bold tracking-wider text-[#3A1F3F]/60 uppercase">
-                    Perangkat Lunak
+                    Teknologi
                   </span>
                   <p className="font-serif text-sm font-semibold text-[#3A1F3F] italic sm:text-base">
                     {activeProject.tools}
@@ -248,7 +298,7 @@ export default function ProjectsSliderSection() {
             <div className="pointer-events-none absolute -top-12 -right-12 h-64 w-64 rounded-full bg-[#F0D3DA]/15 blur-3xl" />
 
             {/* Catatan pojok panggung */}
-            <p className="pointer-events-none absolute top-4 right-5 hidden max-w-[230px] text-right font-serif text-xs leading-relaxed text-[#F0D3DA]/70 italic md:block">
+            <p className="pointer-events-none absolute top-4 right-5 hidden max-w-[235px] text-right font-serif text-xs leading-relaxed text-[#F0D3DA]/70 italic md:block">
               Tarik kartu tengah ke kiri atau kanan, atau klik kartu di sisi kipas untuk berpindah karya.
             </p>
 
@@ -346,7 +396,7 @@ export default function ProjectsSliderSection() {
             </div>
           </div>
 
-          {/* PANEL BAWAH: 2 Kolom (Kiri: Tentang Proyek 2 paragraf, Kanan: Peran & Fokus + CTA) */}
+          {/* PANEL BAWAH: 2 Kolom (Kiri: Tentang Proyek 1 paragraf, Kanan: Peran & Fokus 3 poin + CTA) */}
           <div className="paper-grain border-t-[3px] border-[#3A1F3F] px-5 py-7 sm:px-9 sm:py-8">
             <AnimatePresence mode="wait">
               <motion.div
@@ -357,29 +407,41 @@ export default function ProjectsSliderSection() {
                 transition={{ duration: 0.28, ease: "easeOut" }}
                 className="grid grid-cols-1 gap-8 lg:grid-cols-12"
               >
-                {/* Kiri: Tentang Proyek dalam 2 kolom paragraf */}
-                <div className="lg:col-span-7">
-                  <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-2xl tracking-tight text-[#3A1F3F] sm:text-3xl">
-                      tentang proyek:
-                    </h3>
-                    <span className="font-serif text-sm font-bold text-[#6B1F2F] italic">
+                {/* Kiri: Tentang Proyek (1 paragraf tertata rapi) */}
+                <div className="flex flex-col justify-between lg:col-span-6">
+                  <div>
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="font-display text-2xl tracking-tight text-[#3A1F3F] sm:text-3xl">
+                        tentang proyek:
+                      </h3>
+                      <span className="rounded-full border border-[#3A1F3F]/30 bg-[#B9A6D0]/60 px-3 py-0.5 text-[11px] font-bold tracking-wider text-[#3A1F3F] uppercase">
+                        {activeProject.codeName}
+                      </span>
+                    </div>
+
+                    <p className="font-serif text-base font-bold text-[#6B1F2F] italic sm:text-lg">
                       {activeProject.title}
-                    </span>
+                    </p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#3A1F3F]/90 sm:text-[15px]">
+                      {activeProject.about}
+                    </p>
                   </div>
-                  <div className="grid grid-cols-1 gap-4 text-sm leading-relaxed text-[#3A1F3F]/90 sm:grid-cols-2">
-                    <p>{activeProject.aboutLeft}</p>
-                    <p>{activeProject.aboutRight}</p>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#3A1F3F]/15 pt-3 text-xs font-semibold text-[#3A1F3F]/75">
+                    <span>Teknologi utama:</span>
+                    <span className="rounded-full bg-[#3A1F3F] px-3 py-0.5 text-[#F0D3DA]">
+                      {activeProject.tools}
+                    </span>
                   </div>
                 </div>
 
-                {/* Kanan: Peran & Fokus + Tombol Lihat Studi Kasus */}
-                <div className="flex flex-col justify-between border-t-2 border-dashed border-[#3A1F3F]/25 pt-5 lg:col-span-5 lg:border-t-0 lg:border-l-2 lg:pt-0 lg:pl-7">
+                {/* Kanan: Peran & Fokus (3 poin bernomor) + Tombol Lihat Studi Kasus */}
+                <div className="flex flex-col justify-between border-t-2 border-dashed border-[#3A1F3F]/25 pt-5 lg:col-span-6 lg:border-t-0 lg:border-l-2 lg:pt-0 lg:pl-7">
                   <div>
                     <h3 className="font-display mb-3 text-2xl tracking-tight text-[#3A1F3F] sm:text-3xl">
                       peran &amp; fokus:
                     </h3>
-                    <ol className="space-y-2 text-sm leading-relaxed text-[#3A1F3F]/90">
+                    <ol className="space-y-2.5 text-sm leading-relaxed text-[#3A1F3F]/90">
                       {activeProject.tasks.map((task, idx) => (
                         <li key={idx} className="flex items-start gap-2.5">
                           <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#B9A6D0] text-xs font-bold text-[#3A1F3F]">
@@ -391,9 +453,9 @@ export default function ProjectsSliderSection() {
                     </ol>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-xs font-semibold text-[#3A1F3F]/70">
-                      Klien: {activeProject.client} ({activeProject.year})
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-xs font-semibold text-[#3A1F3F]/75">
+                      Kategori: {activeProject.category}
                     </span>
                     <button
                       type="button"
@@ -441,12 +503,12 @@ export default function ProjectsSliderSection() {
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="mb-4 flex items-center gap-3 pr-10">
+              <div className="mb-4 flex flex-wrap items-center gap-2.5 pr-10">
                 <span className="rounded-full bg-[#6B1F2F] px-3 py-1 text-xs font-bold tracking-wider text-[#F0D3DA] uppercase">
                   {selectedProject.category}
                 </span>
                 <span className="text-xs font-bold text-[#3A1F3F]/75">
-                  {selectedProject.client} • {selectedProject.year}
+                  {selectedProject.codeName} • {selectedProject.year}
                 </span>
               </div>
 
@@ -457,13 +519,13 @@ export default function ProjectsSliderSection() {
                 {selectedProject.title}
               </h3>
               <p className="mt-1 font-serif text-base text-[#6B1F2F] italic">
-                {selectedProject.subtitle}
+                {selectedProject.tools}
               </p>
 
               <div className="mt-5 space-y-4 border-t-2 border-[#3A1F3F]/20 pt-5 text-sm leading-relaxed">
                 <div>
                   <h4 className="mb-1 font-bold tracking-wide text-[#6B1F2F] uppercase">
-                    Ringkasan Proses Kreatif
+                    Ringkasan Implementasi
                   </h4>
                   <p>{selectedProject.caseStudySummary}</p>
                 </div>
@@ -471,11 +533,14 @@ export default function ProjectsSliderSection() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="rounded-2xl border-2 border-[#3A1F3F]/30 bg-[#F7E6EA] p-4">
                     <h4 className="mb-2 text-xs font-bold tracking-wider text-[#3A1F3F] uppercase">
-                      Hasil &amp; Deliverable
+                      Komponen &amp; Hasil
                     </h4>
                     <ul className="space-y-1.5">
                       {selectedProject.deliverables.map((d) => (
-                        <li key={d} className="flex items-start gap-2 text-xs font-medium sm:text-sm">
+                        <li
+                          key={d}
+                          className="flex items-start gap-2 text-xs font-medium sm:text-sm"
+                        >
                           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6B1F2F]" />
                           <span>{d}</span>
                         </li>
@@ -485,13 +550,13 @@ export default function ProjectsSliderSection() {
 
                   <div className="rounded-2xl border-2 border-[#3A1F3F]/30 bg-[#B9A6D0]/55 p-4">
                     <h4 className="mb-2 text-xs font-bold tracking-wider text-[#3A1F3F] uppercase">
-                      Dampak Proyek
+                      Manfaat &amp; Pembelajaran
                     </h4>
                     <p className="text-xs leading-relaxed font-medium sm:text-sm">
                       {selectedProject.impact}
                     </p>
                     <p className="mt-3 text-xs font-bold text-[#6B1F2F]">
-                      Tools: {selectedProject.tools}
+                      Stack: {selectedProject.tools}
                     </p>
                   </div>
                 </div>

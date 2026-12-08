@@ -2,12 +2,68 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Copy, Check, AtSign, Globe, Briefcase, ArrowUp } from "lucide-react";
+import {
+  Mail,
+  Copy,
+  Check,
+  Phone,
+  MapPin,
+  AtSign,
+  Briefcase,
+  Code2,
+  Globe,
+  ArrowUp,
+} from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+
+function normalizeExternalHref(value: string, fallbackPrefix?: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed || (trimmed.startsWith("[") && trimmed.endsWith("]"))) {
+    return null;
+  }
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return trimmed;
+  }
+  if (fallbackPrefix) {
+    return `${fallbackPrefix}${trimmed.replace(/^@/, "")}`;
+  }
+  return `https://${trimmed}`;
+}
 
 export default function ContactFooterSection() {
   const [copied, setCopied] = useState(false);
   const { contact, profile } = portfolioData;
+
+  const isPlaceholderEmail =
+    contact.email.trim().startsWith("[") && contact.email.trim().endsWith("]");
+  const mailHref = isPlaceholderEmail ? "#contact" : `mailto:${contact.email}`;
+
+  const socialItems = [
+    {
+      label: "Instagram",
+      value: contact.instagram,
+      href: normalizeExternalHref(contact.instagram, "https://instagram.com/"),
+      icon: AtSign,
+    },
+    {
+      label: "LinkedIn",
+      value: contact.linkedin,
+      href: normalizeExternalHref(contact.linkedin),
+      icon: Briefcase,
+    },
+    {
+      label: "GitHub",
+      value: contact.github,
+      href: normalizeExternalHref(contact.github),
+      icon: Code2,
+    },
+    {
+      label: "Portfolio",
+      value: contact.website,
+      href: normalizeExternalHref(contact.website),
+      icon: Globe,
+    },
+  ];
 
   const handleCopyEmail = async () => {
     try {
@@ -46,23 +102,40 @@ export default function ContactFooterSection() {
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="font-hand text-2xl font-bold text-[#B9A6D0] sm:text-3xl">
-                Punya proyek seru, zine, atau ide kolaborasi?
+                {contact.smallPrompt}
               </p>
               <h2 className="mt-2 font-serif text-3xl leading-tight font-bold text-[#F0D3DA] sm:text-5xl">
-                Mari berkarya dan{" "}
-                <span className="text-[#B9A6D0] italic">bercerita bersama.</span>
+                {contact.headlineStart}{" "}
+                <span className="text-[#B9A6D0] italic">
+                  {contact.headlineAccent}
+                </span>
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#F0D3DA]/85 sm:text-base">
-                Terbuka untuk kerja sama lepas, proyek desain editorial, identitas merek,
-                ilustrasi sampul, maupun posisi kreatif penuh waktu.
+                {contact.description}
               </p>
+
+              {/* Detail kontak langsung */}
+              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[#F0D3DA]/85">
+                <span className="inline-flex items-center gap-1.5">
+                  <Mail className="h-3.5 w-3.5 text-[#B9A6D0]" />
+                  <span>{contact.email}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Phone className="h-3.5 w-3.5 text-[#B9A6D0]" />
+                  <span>{contact.phone}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-[#B9A6D0]" />
+                  <span>{contact.city}</span>
+                </span>
+              </div>
             </div>
 
             <div className="flex flex-col gap-3 sm:gap-4 lg:col-span-5 lg:items-end">
               {/* Tombol Email Utama (#F0D3DA) */}
               <div className="flex w-full flex-col gap-2.5 sm:flex-row lg:w-auto">
                 <a
-                  href={`mailto:${contact.email}`}
+                  href={mailHref}
                   className="inline-flex items-center justify-center gap-2.5 rounded-full border-2 border-[#3A1F3F] bg-[#F0D3DA] px-6 py-3.5 text-sm font-bold text-[#3A1F3F] shadow-[4px_4px_0_#3A1F3F] transition hover:-translate-y-0.5 hover:bg-[#B9A6D0]"
                 >
                   <Mail className="h-4 w-4" />
@@ -88,56 +161,55 @@ export default function ContactFooterSection() {
                 </button>
               </div>
 
-              <p className="text-xs font-medium text-[#F0D3DA]/75 lg:text-right">
-                {contact.email} • {contact.city}
-              </p>
+              {/* Tombol Media Sosial & Tautan */}
+              <div className="mt-1 flex flex-wrap gap-2 lg:justify-end">
+                {socialItems.map((item) => {
+                  const Icon = item.icon;
+                  if (item.href) {
+                    return (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#F0D3DA]/40 bg-[#3A1F3F]/60 px-3.5 py-2 text-xs font-semibold text-[#F0D3DA] transition hover:border-[#B9A6D0] hover:bg-[#B9A6D0] hover:text-[#3A1F3F]"
+                      >
+                        <Icon className="h-3.5 w-3.5" />
+                        <span>{item.label}</span>
+                      </a>
+                    );
+                  }
 
-              {/* Tombol Media Sosial */}
-              <div className="mt-1 flex flex-wrap gap-2.5">
-                <a
-                  href={`https://instagram.com/${contact.instagram.replace("@", "")}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#F0D3DA]/40 bg-[#3A1F3F]/60 px-3.5 py-2 text-xs font-semibold text-[#F0D3DA] transition hover:border-[#B9A6D0] hover:bg-[#B9A6D0] hover:text-[#3A1F3F]"
-                >
-                  <AtSign className="h-3.5 w-3.5" />
-                  <span>Instagram</span>
-                </a>
-                <a
-                  href={`https://${contact.behance}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#F0D3DA]/40 bg-[#3A1F3F]/60 px-3.5 py-2 text-xs font-semibold text-[#F0D3DA] transition hover:border-[#B9A6D0] hover:bg-[#B9A6D0] hover:text-[#3A1F3F]"
-                >
-                  <Globe className="h-3.5 w-3.5" />
-                  <span>Behance</span>
-                </a>
-                <a
-                  href={`https://${contact.linkedin}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#F0D3DA]/40 bg-[#3A1F3F]/60 px-3.5 py-2 text-xs font-semibold text-[#F0D3DA] transition hover:border-[#B9A6D0] hover:bg-[#B9A6D0] hover:text-[#3A1F3F]"
-                >
-                  <Briefcase className="h-3.5 w-3.5" />
-                  <span>LinkedIn</span>
-                </a>
+                  return (
+                    <span
+                      key={item.label}
+                      title={`${item.label}: ${item.value}`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#F0D3DA]/30 bg-[#3A1F3F]/45 px-3.5 py-2 text-xs font-semibold text-[#F0D3DA]/90"
+                    >
+                      <Icon className="h-3.5 w-3.5 text-[#B9A6D0]" />
+                      <span>
+                        {item.label}: {item.value}
+                      </span>
+                    </span>
+                  );
+                })}
               </div>
             </div>
           </div>
         </motion.div>
 
         {/* Footer Ringkas */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#B9A6D0]/20 pt-6 text-xs text-[#F0D3DA]/70 sm:flex-row">
-          <div className="flex items-center gap-2">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#B9A6D0]/20 pt-6 text-xs text-[#F0D3DA]/75 sm:flex-row">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             <span className="font-display text-base text-[#F0D3DA]">
               {profile.firstName} {profile.lastName}
             </span>
             <span>•</span>
-            <span>© 2026 Hak cipta dilindungi</span>
+            <span>© 2026 All Rights Reserved.</span>
           </div>
 
           <p className="font-hand text-lg text-[#B9A6D0]">
-            Dirancang dengan gaya Editorial Zine &amp; Scrapbook Modern
+            Designed &amp; Developed with curiosity and creativity.
           </p>
 
           <a

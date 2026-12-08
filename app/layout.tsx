@@ -108,9 +108,9 @@ const jakarta = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Nashwa Kirana — Portofolio Desain Grafis & Editorial Zine",
+  title: "Nashwa Harvani R — Portofolio Teknik Informatika",
   description:
-    "Portofolio interaktif bergaya Editorial Zine & Retro Scrapbook Modern milik Nashwa Kirana. Desain grafis, identitas visual, ilustrasi, dan arahan seni.",
+    "Portofolio interaktif bergaya Editorial Zine & Retro Scrapbook Modern milik Nashwa Harvani R, mahasiswa Teknik Informatika Universitas Dian Nuswantoro.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
