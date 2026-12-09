@@ -3,6 +3,7 @@ import path from "node:path";
 import HeroSection from "@/components/HeroSection";
 import AboutSkillsSection from "@/components/AboutSkillsSection";
 import ProjectsSliderSection from "@/components/ProjectsSliderSection";
+import ExperienceGallerySection from "@/components/ExperienceGallerySection";
 import ContactFooterSection from "@/components/ContactFooterSection";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       <HeroSection hasCutout={hasCutout} />
       <AboutSkillsSection />
       <ProjectsSliderSection />
+      <ExperienceGallerySection />
       <ContactFooterSection />
     </main>
   );

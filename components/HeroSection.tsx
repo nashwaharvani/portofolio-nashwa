@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Beranda", href: "#home" },
   { label: "Tentang", href: "#about" },
   { label: "Karya", href: "#projects" },
+  { label: "Galeri", href: "#gallery" },
   { label: "Kontak", href: "#contact" },
 ];
 
@@ -227,7 +228,7 @@ export default function HeroSection({ hasCutout = false }: HeroSectionProps) {
   const heroPhotoSrc = hasCutout ? "/fotoku-cutout.png" : "/fotoku.jpeg";
 
   useEffect(() => {
-    const sections = ["home", "about", "projects", "contact"];
+    const sections = ["home", "about", "projects", "gallery", "contact"];
     const handleScroll = () => {
       const scrollY = window.scrollY + 200;
       for (const id of sections) {
