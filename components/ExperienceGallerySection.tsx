@@ -64,6 +64,20 @@ const galleryItems = [
     title: "GLADI & PERSIAPAN DINUS INSIDE",
     caption: "Koordinasi lapangan tim panitia sebelum hari pelaksanaan acara.",
   },
+  {
+    image: "/proker-8.jpg",
+    username: "@bemfik.udinus",
+    location: "UDINUS",
+    title: "PUBLIKASI & LIVE REPORT FIK",
+    caption: "Kolaborasi tim humas dalam mendokumentasikan rangkaian kegiatan fakultas.",
+  },
+  {
+    image: "/proker-9.jpg",
+    username: "@hmti.udinus",
+    location: "Semarang",
+    title: "EVALUASI & APRESIASI PANITIA",
+    caption: "Momen penutupan program kerja bersama seluruh panitia dan pengurus HMTI.",
+  },
 ];
 
 const marqueeText =
@@ -119,14 +133,27 @@ export default function ExperienceGallerySection() {
     setFailedImages((current) => ({ ...current, [src]: true }));
   };
 
-  const cardPositions: Record<number, { x: number | string; y: number; rotateY: number; scale: number; zIndex: number; opacity: number }> = {
-    [-3]: { x: "-44vw", y: 24, rotateY: 28, scale: 0.74, zIndex: 0, opacity: 0.85 },
-    [-2]: { x: "-31vw", y: 18, rotateY: 22, scale: 0.82, zIndex: 10, opacity: 0.9 },
-    [-1]: { x: "-18vw", y: 8, rotateY: 14, scale: 0.9, zIndex: 20, opacity: 0.96 },
-    [0]: { x: 0, y: 0, rotateY: 0, scale: 1, zIndex: 30, opacity: 1 },
-    [1]: { x: "18vw", y: 8, rotateY: -14, scale: 0.9, zIndex: 20, opacity: 0.96 },
-    [2]: { x: "31vw", y: 18, rotateY: -22, scale: 0.82, zIndex: 10, opacity: 0.9 },
-    [3]: { x: "44vw", y: 24, rotateY: -28, scale: 0.74, zIndex: 0, opacity: 0.85 },
+  const cardPositions: Record<
+    number,
+    {
+      x: number;
+      y: number;
+      translateZ: number;
+      rotateY: number;
+      scale: number;
+      zIndex: number;
+      opacity: number;
+    }
+  > = {
+    [-4]: { x: -800, y: 32, translateZ: -165, rotateY: 33, scale: 0.68, zIndex: 0, opacity: 0.85 },
+    [-3]: { x: -640, y: 24, translateZ: -105, rotateY: 28, scale: 0.76, zIndex: 10, opacity: 0.9 },
+    [-2]: { x: -455, y: 18, translateZ: -45, rotateY: 22, scale: 0.84, zIndex: 20, opacity: 0.94 },
+    [-1]: { x: -245, y: 8, translateZ: 15, rotateY: 15, scale: 0.92, zIndex: 30, opacity: 0.98 },
+    [0]: { x: 0, y: 0, translateZ: 70, rotateY: 0, scale: 1, zIndex: 40, opacity: 1 },
+    [1]: { x: 245, y: 8, translateZ: 15, rotateY: -15, scale: 0.92, zIndex: 30, opacity: 0.98 },
+    [2]: { x: 455, y: 18, translateZ: -45, rotateY: -22, scale: 0.84, zIndex: 20, opacity: 0.94 },
+    [3]: { x: 640, y: 24, translateZ: -105, rotateY: -28, scale: 0.76, zIndex: 10, opacity: 0.9 },
+    [4]: { x: 800, y: 32, translateZ: -165, rotateY: -33, scale: 0.68, zIndex: 0, opacity: 0.85 },
   };
 
   const renderPhoto = (item: (typeof galleryItems)[number], className: string) => {
@@ -204,6 +231,7 @@ export default function ExperienceGallerySection() {
             const position = cardPositions[offset] ?? {
               x: 0,
               y: 60,
+              translateZ: -165,
               rotateY: 0,
               scale: 0.7,
               zIndex: 1,
@@ -217,6 +245,7 @@ export default function ExperienceGallerySection() {
                 animate={{
                   x: position.x,
                   y: position.y,
+                  translateZ: position.translateZ,
                   rotateY: position.rotateY,
                   scale: position.scale,
                   opacity: position.opacity,
@@ -231,7 +260,7 @@ export default function ExperienceGallerySection() {
                   isActive
                       ? "w-[285px] sm:w-[305px]"
                     : "hidden w-[220px] md:block md:w-[240px]"
-                  } ${Math.abs(offset) === 2 || Math.abs(offset) === 3 ? "lg:w-[250px]" : ""}`}
+                  } ${Math.abs(offset) >= 2 ? "lg:w-[250px]" : ""}`}
                 style={{ transformStyle: "preserve-3d" }}
                 role="button"
                 tabIndex={0}
@@ -351,6 +380,16 @@ export default function ExperienceGallerySection() {
                       </p>
                     </div>
                   </div>
+                )}
+                {!isActive && (
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-y-0 z-10 w-8 ${
+                      offset < 0
+                        ? "right-0 bg-gradient-to-l from-[#3A1F3F]/35 to-transparent"
+                        : "left-0 bg-gradient-to-r from-[#3A1F3F]/35 to-transparent"
+                    }`}
+                  />
                 )}
               </motion.article>
             );
